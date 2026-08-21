@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NexaChat</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+
+    <!-- ========================= -->
+    <!-- PROFİL EKRANI -->
+    <!-- ========================= -->
+
+    <div id="profileScreen" class="screen">
+
+        <button id="accountSettingsButton" class="top-settings">
+            ⚙️
+        </button>
+
+        <div class="logo">
+
+            <h1>
+                Nexa<span>Chat</span>
+            </h1>
+
+            <p>
+                Arkadaşlarınla konuşmanın yeni yolu
+            </p>
+
+        </div>
+
+
+        <div class="profile-setup">
+
+            <h2>Profilini Oluştur</h2>
+
+
+            <div
+                class="profile-preview"
+                id="profilePreview"
+            >
+                👤
+            </div>
+
+
+            <label class="profile-button">
+
+                Profil Fotoğrafı Seç
+
+                <input
+                    type="file"
+                    id="profileImage"
+                    accept="image/*"
+                >
+
+            </label>
+
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Kullanıcı adını gir"
+                minlength="3"
+                maxlength="16"
+                autocomplete="off"
+            >
+
+
+            <small>
+                3 ile 16 karakter arasında olmalı
+            </small>
+
+
+            <label class="game-select-label">
+
+                Favori oyun
+                <span>İsteğe bağlı</span>
+
+            </label>
+
+
+            <select id="favoriteGame">
+
+                <option value="">
+                    Oyun seçmek istemiyorum
+                </option>
+
+                <option value="PUBG Mobile">
+                    PUBG Mobile
+                </option>
+
+                <option value="Valorant">
+                    Valorant
+                </option>
+
+                <option value="CS2">
+                    Counter Strike 2
+                </option>
+
+                <option value="Fortnite">
+                    Fortnite
+                </option>
+
+                <option value="Minecraft">
+                    Minecraft
+                </option>
+
+                <option value="Diğer">
+                    Diğer
+                </option>
+
+            </select>
+
+
+            <button id="confirmProfile">
+                Tamam
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- ANA EKRAN -->
+    <!-- ========================= -->
+
+    <div
+        id="mainScreen"
+        class="screen hidden"
+    >
+
+        <header>
+
+            <div class="brand">
+
+                <span>Nexa</span>Chat
+
+            </div>
+
+
+            <div class="user-profile">
+
+                <div
+                    class="user-avatar"
+                    id="userAvatar"
+                >
+                    👤
+                </div>
+
+
+                <div class="user-info">
+
+                    <span id="displayUsername">
+                        Kullanıcı
+                    </span>
+
+                    <small id="displayGame"></small>
+
+                </div>
+
+
+                <button
+                    id="mainAccountSettings"
+                    class="header-settings"
+                >
+                    ⚙️
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DESTEK -->
+
+        <aside>
+
+            <h3>Destek</h3>
+
+            <a href="#" target="_blank">
+                Instagram
+            </a>
+
+            <a href="#" target="_blank">
+                TikTok
+            </a>
+
+            <a href="#" target="_blank">
+                Telegram
+            </a>
+
+        </aside>
+
+
+        <!-- ANA İÇERİK -->
+
+        <main>
+
+            <h1>
+                Ne yapmak istiyorsun
+            </h1>
+
+
+            <p class="subtitle">
+                Arkadaşlarınla konuşmaya hemen başla
+            </p>
+
+
+            <div class="cards">
+
+
+                <!-- ODA OLUŞTUR -->
+
+                <div class="card">
+
+                    <div class="icon">
+                        🎙️
+                    </div>
+
+
+                    <h2>
+                        Sesli Oda Oluştur
+                    </h2>
+
+
+                    <p>
+                        Yeni bir sesli oda oluştur
+                        ve arkadaşlarını davet et
+                    </p>
+
+
+                    <button id="createRoom">
+                        Oda Oluştur
+                    </button>
+
+                </div>
+
+
+
+                <!-- ODAYA KATIL -->
+
+                <div class="card">
+
+                    <div class="icon">
+                        🔑
+                    </div>
+
+
+                    <h2>
+                        Sesli Odaya Katıl
+                    </h2>
+
+
+                    <p>
+                        Oda kodunu girerek
+                        arkadaşlarının yanına katıl
+                    </p>
+
+
+                    <button id="joinRoom">
+                        Odaya Katıl
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- SESLİ ODA -->
+    <!-- ========================= -->
+
+    <div
+        id="roomScreen"
+        class="room-screen hidden"
+    >
+
+
+        <!-- ODA HEADER -->
+
+        <div class="room-header">
+
+
+            <div class="room-header-left">
+
+                <div class="room-title">
+                    🎙️ Sesli Oda
+                </div>
+
+
+                <div class="room-code-box">
+
+                    Oda Kodu:
+
+                    <strong id="roomCodeDisplay">
+                        ------
+                    </strong>
+
+
+                    <button
+                        id="copyRoomCode"
+                        class="copy-button"
+                    >
+                        📋
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="room-header-right">
+
+                <button
+                    id="roomSettingsButton"
+                    class="room-settings-button"
+                >
+                    ⚙️
+                </button>
+
+
+                <button
+                    id="leaveRoom"
+                    class="leave-button"
+                >
+                    Çıkış
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- ODA İÇERİĞİ -->
+        <!-- ========================= -->
+
+        <div class="room-content">
+
+
+            <!-- KATILIMCILAR -->
+
+            <section class="voice-section">
+
+
+                <div class="section-title">
+
+                    <span>
+                        👥 Katılımcılar
+                    </span>
+
+                    <span
+                        id="participantCount"
+                        class="participant-count"
+                    >
+                        1
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="participants"
+                    class="participants"
+                >
+
+
+                    <!-- KENDİMİZ -->
+
+                    <div
+                        class="participant local"
+                        id="localParticipant"
+                    >
+
+                        <div
+                            class="participant-avatar"
+                            id="localParticipantAvatar"
+                        >
+                            👤
+                        </div>
+
+
+                        <div class="participant-name">
+
+                            <span id="roomUsername">
+                                Sen
+                            </span>
+
+
+                            <span class="role-badge owner">
+                                KURUCU
+                            </span>
+
+
+                            <span
+                                id="localMicStatus"
+                                class="mic-status speaking"
+                            >
+                                🎙️
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ========================= -->
+            <!-- CHAT -->
+            <!-- ========================= -->
+
+            <section class="chat-section">
+
+
+                <div class="chat-header">
+
+                    <div>
+
+                        <strong>
+                            💬 Oda Sohbeti
+                        </strong>
+
+                        <span>
+                            Herkes burada
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="chatMessages"
+                    class="chat-messages"
+                >
+
+                    <div class="chat-empty">
+                        Odaya hoş geldin 👋
+                    </div>
+
+                </div>
+
+
+                <form
+                    id="chatForm"
+                    class="chat-input-area"
+                >
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Mesaj yaz..."
+                        maxlength="500"
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        type="submit"
+                        id="sendMessage"
+                    >
+                        ➤
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- SESLERİN GİZLİ ALANI -->
+
+            <div id="remoteAudios"></div>
+
+        </div>
+
+
+
+        <!-- ========================= -->
+        <!-- ALT KONTROLLER -->
+        <!-- ========================= -->
+
+        <div class="room-controls">
+
+
+            <!-- MİKROFON -->
+
+            <button
+                id="micButton"
+                class="control-button active"
+            >
+
+                <span
+                    id="micIcon"
+                    class="control-icon"
+                >
+                    🎙️
+                </span>
+
+                <span>
+                    Mikrofon
+                </span>
+
+            </button>
+
+
+
+            <!-- EKRAN -->
+
+            <button
+                id="screenButton"
+                class="control-button"
+            >
+
+                <span
+                    id="screenIcon"
+                    class="control-icon"
+                >
+                    🖥️
+                </span>
+
+                <span>
+                    Ekran Paylaş
+                </span>
+
+            </button>
+
+
+
+            <!-- SES -->
+
+            <button
+                id="speakerButton"
+                class="control-button active"
+            >
+
+                <span
+                    id="speakerIcon"
+                    class="control-icon"
+                >
+                    🔊
+                </span>
+
+                <span>
+                    Ses
+                </span>
+
+            </button>
+
+
+
+            <!-- AYRIL -->
+
+            <button
+                id="roomLeaveButton"
+                class="control-button danger"
+            >
+
+                <span class="control-icon">
+                    📞
+                </span>
+
+                <span>
+                    Odadan Ayrıl
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- ODAYA KATIL MODAL -->
+    <!-- ========================= -->
+
+    <div
+        id="joinModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-box">
+
+            <button
+                id="closeJoinModal"
+                class="modal-close"
+            >
+                ×
+            </button>
+
+
+            <div class="modal-icon">
+                🔑
+            </div>
+
+
+            <h2>
+                Odaya Katıl
+            </h2>
+
+
+            <p>
+                Arkadaşının gönderdiği
+                6 haneli oda kodunu gir
+            </p>
+
+
+            <input
+                type="text"
+                id="joinRoomInput"
+                maxlength="6"
+                placeholder="ABC123"
+                autocomplete="off"
+            >
+
+
+            <div
+                id="joinRoomError"
+                class="modal-error"
+            ></div>
+
+
+            <button
+                id="confirmJoinRoom"
+                class="modal-confirm"
+            >
+                Odaya Katıl
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- HESAP AYARLARI -->
+    <!-- ========================= -->
+
+    <div
+        id="accountSettingsModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="settings-box">
+
+            <button
+                id="closeAccountSettings"
+                class="modal-close"
+            >
+                ×
+            </button>
+
+
+            <h2>
+                ⚙️ Hesap Ayarları
+            </h2>
+
+
+            <div class="settings-list">
+
+
+                <button id="changeProfilePhoto">
+                    🖼️
+                    <span>
+                        Profil Fotoğrafını Değiştir
+                    </span>
+                </button>
+
+
+                <button id="changeUsername">
+                    ✏️
+                    <span>
+                        İsmini Değiştir
+                    </span>
+                </button>
+
+
+                <div class="settings-row">
+
+                    <span>
+                        🎮 Favori Oyun
+                    </span>
+
+                    <select id="settingsFavoriteGame">
+
+                        <option value="">
+                            Seçilmedi
+                        </option>
+
+                        <option>
+                            PUBG Mobile
+                        </option>
+
+                        <option>
+                            Valorant
+                        </option>
+
+                        <option>
+                            CS2
+                        </option>
+
+                        <option>
+                            Fortnite
+                        </option>
+
+                        <option>
+                            Minecraft
+                        </option>
+
+                        <option>
+                            Diğer
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button id="aboutButton">
+                    ℹ️
+                    <span>
+                        Hakkımızda
+                    </span>
+                </button>
+
+
+                <button id="whyButton">
+                    ⭐
+                    <span>
+                        Neden NexaChat
+                    </span>
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- ODA AYARLARI -->
+    <!-- ========================= -->
+
+    <div
+        id="roomSettingsModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="settings-box">
+
+            <button
+                id="closeRoomSettings"
+                class="modal-close"
+            >
+                ×
+            </button>
+
+
+            <h2>
+                ⚙️ Oda Ayarları
+            </h2>
+
+
+            <div class="settings-list">
+
+
+                <div class="settings-row">
+
+                    <span>
+                        🎨 Arayüz Teması
+                    </span>
+
+                    <select id="interfaceTheme">
+
+                        <option value="dark">
+                            Koyu
+                        </option>
+
+                        <option value="midnight">
+                            Gece
+                        </option>
+
+                        <option value="gold">
+                            Altın
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <span>
+                        💬 Chat Teması
+                    </span>
+
+                    <select id="chatTheme">
+
+                        <option value="dark">
+                            Koyu
+                        </option>
+
+                        <option value="black">
+                            Siyah
+                        </option>
+
+                        <option value="glass">
+                            Cam
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="settings-row volume-row">
+
+                    <span>
+                        🔊 Ses Seviyesi
+                    </span>
+
+                    <input
+                        type="range"
+                        id="volumeControl"
+                        min="0"
+                        max="100"
+                        value="100"
+                    >
+
+                    <strong id="volumeValue">
+                        100%
+                    </strong>
+
+                </div>
+
+
+                <button id="microphoneSettings">
+                    🎙️
+                    <span>
+                        Mikrofon Ayarları
+                    </span>
+                </button>
+
+
+                <div class="settings-row">
+
+                    <span>
+                        🛡️ Gürültü Engelleme
+                    </span>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="noiseSuppression"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- BİLGİ MODAL -->
+    <!-- ========================= -->
+
+    <div
+        id="infoModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="settings-box info-box">
+
+            <button
+                id="closeInfoModal"
+                class="modal-close"
+            >
+                ×
+            </button>
+
+
+            <h2 id="infoTitle">
+                NexaChat
+            </h2>
+
+
+            <p id="infoText">
+                Arkadaşlarınla iletişim kurmanın
+                kolay ve hızlı yolu
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+<!-- SESLER -->
+
+<audio
+    id="messageSound"
+    preload="auto"
+>
+</audio>
+
+
+<audio
+    id="mentionSound"
+    preload="auto"
+>
+</audio>
+
+
+<audio
+    id="joinSound"
+    preload="auto"
+>
+</audio>
+
+
+<audio
+    id="leaveSound"
+    preload="auto"
+>
+</audio>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
